@@ -13,12 +13,12 @@ This document lists all third-party dependencies used in the Itential Python SDK
 
 #### httpx Dependencies
 
-**anyio (4.12.1)**
+**anyio (4.16.0)**
 - **License**: MIT
 - **Description**: High level compatibility layer for multiple asynchronous event loop implementations
 - **PyPI**: https://pypi.org/project/anyio/
 
-**certifi (2026.2.25)**
+**certifi (2026.11.20)**
 - **License**: Mozilla Public License 2.0 (MPL 2.0)
 - **Description**: Python package for providing Mozilla's CA Bundle
 - **PyPI**: https://pypi.org/project/certifi/
@@ -28,7 +28,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: The HTTP Core package provides a minimal low-level HTTP client
 - **PyPI**: https://pypi.org/project/httpcore/
 
-**idna (3.11)**
+**idna (3.22)**
 - **License**: BSD-3-Clause
 - **Description**: Internationalized Domain Names in Applications (IDNA)
 - **PyPI**: https://pypi.org/project/idna/
@@ -42,7 +42,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 
 ### Testing Framework
 
-**pytest (9.0.2)**
+**pytest (9.2.0)**
 - **License**: MIT
 - **Description**: The pytest framework makes it easy to write small tests
 - **PyPI**: https://pypi.org/project/pytest/
@@ -115,7 +115,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 
 ### Utility Dependencies
 
-**packaging (26.0)**
+**packaging (26.4)**
 - **License**: Apache License 2.0 or BSD License
 - **Description**: Core utilities for Python packages
 - **PyPI**: https://pypi.org/project/packaging/
@@ -150,7 +150,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: A lil' TOML parser for Python
 - **PyPI**: https://pypi.org/project/tomli/
 
-**typing-extensions (4.15.0)**
+**typing-extensions (4.16.0)**
 - **License**: Python Software Foundation License
 - **Description**: Backported and Experimental Type Hints for Python
 - **PyPI**: https://pypi.org/project/typing-extensions/
@@ -165,7 +165,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: Validate configuration and produce human readable error messages
 - **PyPI**: https://pypi.org/project/cfgv/
 
-**identify (2.6.16)**
+**identify (2.6.18)**
 - **License**: MIT
 - **Description**: File identification library for Python
 - **PyPI**: https://pypi.org/project/identify/
@@ -190,20 +190,25 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: Node.js virtual environment builder
 - **PyPI**: https://pypi.org/project/nodeenv/
 
-**virtualenv (20.39.0)**
+**virtualenv (21.18.1)**
 - **License**: MIT
 - **Description**: Virtual Python Environment builder
 - **PyPI**: https://pypi.org/project/virtualenv/
 
-**distlib (0.4.0)**
+**distlib (0.4.5)**
 - **License**: Python Software Foundation License
 - **Description**: Distribution utilities for Python
 - **PyPI**: https://pypi.org/project/distlib/
 
-**filelock (3.24.3)**
+**filelock (4.1.0 for Python 3.10, 4.6.1 for Python 3.11+)**
 - **License**: The Unlicense (Unlicense)
 - **Description**: A platform independent file lock
 - **PyPI**: https://pypi.org/project/filelock/
+
+**python-discovery (1.9.14)**
+- **License**: MIT
+- **Description**: Python interpreter discovery
+- **PyPI**: https://pypi.org/project/python-discovery/
 
 **platformdirs (4.9.2)**
 - **License**: MIT
@@ -247,7 +252,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: Markdown URL utilities
 - **PyPI**: https://pypi.org/project/mdurl/
 
-**pygments (2.19.2)**
+**pygments (2.21.0)**
 - **License**: BSD License
 - **Description**: Pygments is a syntax highlighting package written in Python
 - **PyPI**: https://pypi.org/project/pygments/
@@ -267,7 +272,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 ### MIT Licensed (Most Permissive)
 - anyio, h11, pytest, pytest-cov, ruff, mypy, mypy-extensions
 - pre-commit, build, pyproject-hooks, pyproject-api, pluggy, iniconfig, cfgv, identify
-- virtualenv, platformdirs, rich, markdown-it-py, pyyaml, tox, tox-uv, tox-uv-bare, tomli
+- virtualenv, python-discovery, platformdirs, rich, markdown-it-py, pyyaml, tox, tox-uv, tox-uv-bare, tomli
 - cachetools, mdurl, zipp
 
 ### BSD Licensed
@@ -309,7 +314,7 @@ We gratefully acknowledge the contributions of all open source projects that mak
 
 ## License Information Updates
 
-This file was last updated on: 2026-03-08
+This file was last updated on: 2026-12-16
 
 For the most current license information, please check the individual project pages linked above. License information is subject to change with new versions of dependencies.
 

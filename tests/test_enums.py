@@ -210,8 +210,7 @@ class TestHTTPStatus:
 class TestHTTPMethod:
     """Test cases for the HTTPMethod enumeration.
 
-    Note: HTTPMethod uses http.HTTPMethod from standard library on Python 3.11+,
-    and a custom implementation for backward compatibility on Python < 3.11.
+    Note: HTTPMethod is re-exported from the standard library ``http`` module.
     """
 
     def test_http_method_is_enum(self):

@@ -175,16 +175,6 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: Cross-platform colored terminal text
 - **PyPI**: https://pypi.org/project/colorama/
 
-**exceptiongroup (1.3.1)**
-- **License**: MIT or Apache License 2.0
-- **Description**: Backport of PEP 654 (exception groups)
-- **PyPI**: https://pypi.org/project/exceptiongroup/
-
-**backports.asyncio.runner (1.2.0)**
-- **License**: Python Software Foundation License (PSF-2.0)
-- **Description**: Backport of Python 3.11 asyncio.Runner for older Python versions
-- **PyPI**: https://pypi.org/project/backports.asyncio.runner/
-
 **nodeenv (1.10.0)**
 - **License**: BSD License
 - **Description**: Node.js virtual environment builder
@@ -200,7 +190,7 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **Description**: Distribution utilities for Python
 - **PyPI**: https://pypi.org/project/distlib/
 
-**filelock (4.1.0 for Python 3.10, 4.6.1 for Python 3.11+)**
+**filelock (4.6.1)**
 - **License**: The Unlicense (Unlicense)
 - **Description**: A platform independent file lock
 - **PyPI**: https://pypi.org/project/filelock/
@@ -219,16 +209,6 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - **License**: MIT AND PSF-2.0
 - **Description**: Mypyc runtime library with C implementations of Python standard library classes
 - **PyPI**: https://pypi.org/project/librt/
-
-**importlib-metadata (8.7.1)**
-- **License**: Apache License 2.0
-- **Description**: Read metadata from Python packages
-- **PyPI**: https://pypi.org/project/importlib-metadata/
-
-**zipp (3.23.0)**
-- **License**: MIT
-- **Description**: Backport of pathlib-compatible object wrapper for zip files
-- **PyPI**: https://pypi.org/project/zipp/
 
 **tox-uv-bare (1.33.0)**
 - **License**: MIT
@@ -273,26 +253,23 @@ This document lists all third-party dependencies used in the Itential Python SDK
 - anyio, h11, pytest, pytest-cov, ruff, mypy, mypy-extensions
 - pre-commit, build, pyproject-hooks, pyproject-api, pluggy, iniconfig, cfgv, identify
 - virtualenv, python-discovery, platformdirs, rich, markdown-it-py, pyyaml, tox, tox-uv, tox-uv-bare, tomli
-- cachetools, mdurl, zipp
+- cachetools, mdurl
 
 ### BSD Licensed
 - httpx (BSD-3-Clause), httpcore (BSD-3-Clause), idna (BSD-3-Clause)
 - nodeenv (BSD License), pygments (BSD License), colorama (BSD-3-Clause)
 
 ### Apache License 2.0
-- pytest-asyncio, coverage, bandit, q, packaging (dual), stevedore, importlib-metadata
+- pytest-asyncio, coverage, bandit, q, packaging (dual), stevedore
 
 ### Mozilla Public License 2.0 (MPL 2.0)
 - certifi, pathspec
 
 ### Python Software Foundation License
-- typing-extensions, distlib, backports.asyncio.runner (PSF-2.0)
+- typing-extensions, distlib
 
 ### The Unlicense
 - filelock
-
-### Dual Licensed (MIT or Apache 2.0)
-- exceptiongroup (MIT or Apache 2.0)
 
 ### Multiple Licenses
 - librt (MIT AND PSF-2.0)

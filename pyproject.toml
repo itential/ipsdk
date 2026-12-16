@@ -4,7 +4,7 @@ description = "Itential Python SDK"
 
 license = {text = "GPL-3.0-or-later"}
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 dependencies = [
     "httpx>=0.28.1"
@@ -30,7 +30,6 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Topic :: Software Development :: Libraries",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -109,7 +108,7 @@ line-length = 88
 indent-width = 4
 
 # Minimum supported Python version
-target-version = "py310"
+target-version = "py311"
 
 # Exclude common directories
 exclude = [

@@ -110,14 +110,11 @@ ci: clean lint format-check typecheck security license tox ## Run all checks (re
 # Tox (multi-version)
 # ------------------------------------------------------------------------------
 
-.PHONY: tox tox-py310 tox-py311 tox-py312 tox-py313 tox-py314
+.PHONY: tox tox-py311 tox-py312 tox-py313 tox-py314 tox-py315
 .PHONY: tox-coverage tox-lint tox-format tox-security tox-ci tox-list
 
-tox: ## Run tests across all Python versions (3.10-3.14)
+tox: ## Run tests across all Python versions (3.11-3.15)
 	$(UV) run tox
-
-tox-py310: ## Run tests with Python 3.10
-	$(UV) run tox -e py310
 
 tox-py311: ## Run tests with Python 3.11
 	$(UV) run tox -e py311
@@ -130,6 +127,9 @@ tox-py313: ## Run tests with Python 3.13
 
 tox-py314: ## Run tests with Python 3.14
 	$(UV) run tox -e py314
+
+tox-py315: ## Run tests with Python 3.15 (beta)
+	$(UV) run tox -e py315
 
 tox-coverage: ## Run coverage report via tox
 	$(UV) run tox -e coverage

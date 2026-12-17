@@ -7,12 +7,12 @@ from __future__ import annotations
 
 """HTTP utilities and enumerations for the Itential Python SDK.
 
-This module provides HTTP-related enumerations with compatibility across
-Python versions. HTTPStatus and HTTPMethod are re-exported or defined
-to ensure consistent behavior across all supported Python versions.
+This module re-exports the standard library HTTPStatus and HTTPMethod
+enumerations so the rest of the SDK has a single import location.
 """
 
 from datetime import datetime
+from http import HTTPMethod  # noqa: F401 (re-exported for ipsdk.http consumers)
 from http import HTTPStatus
 from typing import TYPE_CHECKING
 from typing import Any
@@ -21,42 +21,6 @@ from . import logging
 
 if TYPE_CHECKING:
     import httpx
-
-# Import HTTPMethod from standard library (Python 3.11+) or define fallback
-try:
-    from http import HTTPMethod  # type: ignore[attr-defined]
-except ImportError:
-    # Python < 3.11: Define HTTPMethod enum for backward compatibility
-    from enum import Enum
-
-    class HTTPMethod(Enum):  # type: ignore[no-redef]
-        """Enumeration of HTTP methods.
-
-        Includes all standard HTTP methods defined in RFC specifications.
-        This is a compatibility implementation for Python < 3.11.
-        Python 3.11+ uses http.HTTPMethod from the standard library.
-
-        Attributes:
-            GET: GET method - Retrieve a resource
-            POST: POST method - Create a resource or submit data
-            PUT: PUT method - Update/replace a resource
-            DELETE: DELETE method - Delete a resource
-            PATCH: PATCH method - Partially update a resource
-            HEAD: HEAD method - Retrieve headers only
-            OPTIONS: OPTIONS method - Get communication options
-            TRACE: TRACE method - Echo the received request
-            CONNECT: CONNECT method - Establish a tunnel to the server
-        """
-
-        GET = "GET"
-        POST = "POST"
-        PUT = "PUT"
-        DELETE = "DELETE"
-        PATCH = "PATCH"
-        HEAD = "HEAD"
-        OPTIONS = "OPTIONS"
-        TRACE = "TRACE"
-        CONNECT = "CONNECT"
 
 
 class Request:

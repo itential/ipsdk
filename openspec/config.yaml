@@ -8,7 +8,7 @@ context: |
   - Python package using src/ layout under src/ipsdk
   - Single runtime dependency: httpx
   - Sync and async client support
-  - Python 3.10+ supported
+  - Python 3.11+ supported
 
   Repository structure:
   - Source code in src/ipsdk

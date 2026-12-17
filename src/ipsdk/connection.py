@@ -134,8 +134,8 @@ import threading
 import time
 import urllib.parse
 
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 from typing import Any
 
 import httpx
@@ -519,9 +519,9 @@ class Connection(ConnectionBase):
 
         try:
             logging.info(f"{method.value} {path}")
-            started_at = datetime.now(timezone.utc)
+            started_at = datetime.now(UTC)
             res = self.client.send(request)
-            finished_at = datetime.now(timezone.utc)
+            finished_at = datetime.now(UTC)
             res.raise_for_status()
 
         except httpx.RequestError as exc:
@@ -749,9 +749,9 @@ class AsyncConnection(ConnectionBase):
 
         try:
             logging.info(f"{method.value} {path}")
-            started_at = datetime.now(timezone.utc)
+            started_at = datetime.now(UTC)
             res = await self.client.send(request)
-            finished_at = datetime.now(timezone.utc)
+            finished_at = datetime.now(UTC)
             res.raise_for_status()
 
         except httpx.RequestError as exc:

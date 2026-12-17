@@ -22,13 +22,12 @@ Or with uv:
 uv add ipsdk
 ```
 
-Requires Python 3.10+.
+Requires Python 3.11+.
 
 ## Python Version Support
 
 | Version | Status  |
 |---------|---------|
-| 3.10    | Supported |
 | 3.11    | Supported |
 | 3.12    | Supported |
 | 3.13    | Supported |
@@ -167,7 +166,7 @@ make format      # ruff format
 make security    # bandit scan
 make license     # check GPL headers
 
-# Test across Python 3.10–3.15
+# Test across Python 3.11–3.15
 make tox
 ```
 

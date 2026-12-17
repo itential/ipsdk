@@ -192,7 +192,7 @@ def test_dumps_complex_types():
     """Test dumping complex Python types that aren't JSON serializable."""
 
     non_serializable_objects = [
-        datetime.datetime.now(tz=datetime.timezone.utc),
+        datetime.datetime.now(tz=datetime.UTC),
         decimal.Decimal("10.5"),
         {1, 2, 3},  # set
         (1, 2, 3),  # tuple - actually this might be serializable

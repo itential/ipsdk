@@ -4,7 +4,7 @@
 
 HTTP client SDK for Itential Platform and Automation Gateway 4.x. Provides factory-based sync/async clients with lazy authentication, configurable TTL-based re-auth, comprehensive logging with PII redaction, and a custom exception hierarchy. The only runtime dependency is httpx.
 
-**Current**: v0.8.0 | Python 3.10–3.14 | GPL-3.0-or-later
+**Current**: v0.8.0 | Python 3.11–3.15 | GPL-3.0-or-later
 
 ## Architecture
 
@@ -27,7 +27,7 @@ Authentication is lazy: the first `_send_request()` call acquires a `threading.L
 - `logging.py`: Wraps stdlib `logging`. Adds TRACE (5), FATAL (90), NONE (100) levels. `@trace` decorator logs function entry/exit with timing. Sensitive-data filtering via `heuristics`. Logger cached via `functools.cache`.
 - `heuristics.py`: Singleton `Scanner` with compiled regex patterns for API keys, bearer tokens, JWTs, passwords, secrets, etc. Redacts matches in log messages.
 - `exceptions.py`: `IpsdkError → RequestError / HTTPStatusError / SerializationError`. Wraps httpx exceptions and exposes `.request`/`.response` properties.
-- `http.py`: `HTTPMethod` enum (stdlib 3.11+ or fallback), `Request` and `Response` wrapper classes. `Response` wraps `httpx.Response` with `json()`, `is_success()`, `is_error()`.
+- `http.py`: `HTTPMethod` enum (re-exported from stdlib `http`), `Request` and `Response` wrapper classes. `Response` wraps `httpx.Response` with `json()`, `is_success()`, `is_error()`.
 - `jsonutils.py`: Thin wrappers around `json.loads`/`json.dumps` that raise `SerializationError` on failure.
 - `metadata.py`: Package name, author, version (via `importlib.metadata`).
 - `__init__.py`: Public API: exports `platform_factory`, `gateway_factory`, `logging`, `__version__`. Calls `logging.initialize()` on import.
@@ -60,7 +60,7 @@ make ci                # Run all checks (use before commit)
 # Multi-version testing
 uv run tox             # All versions sequentially
 uv run tox -p auto     # Parallel
-uv run tox -e py310    # Specific version
+uv run tox -e py311    # Specific version
 uv run tox -e ci       # Full CI checks via tox
 
 # Tox environments
@@ -106,7 +106,6 @@ CI (`ci.yaml`): runs lint, format-check, typecheck, security, license, then a ma
 - `logging.initialize()` is called on `import ipsdk`, resetting all handlers. Configure logging **after** import.
 - `Scanner` in `heuristics.py` is a singleton. Call `Scanner.reset_singleton()` in tests that need a fresh scanner state.
 - Port 80 and 443 are not appended to the host URL (httpx compatibility); other ports are appended as `host:port`
-- The `HTTPMethod` compatibility shim in `http.py`: Python 3.10 gets the fallback enum, 3.11+ gets the stdlib one. They behave identically but are different types — don't compare them across versions
 
 ## Testing
 
@@ -134,7 +133,7 @@ git push origin v0.9.0
 
 - `pyproject.toml`: Build config, dependencies, ruff rules, bandit config
 - `Makefile`: All dev commands
-- `tox.ini`: Multi-version testing, 10 environments: py310–py314, coverage, lint, format, security, ci
+- `tox.ini`: Multi-version testing, 10 environments: py311–py315, coverage, lint, format, security, ci
 - `CHANGELOG.md`: Detailed release history
 - `scripts/check_license_headers.py`: License header checker/fixer
 - `.github/workflows/ci.yaml`: CI pipeline (lint, security, test matrix)

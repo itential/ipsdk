@@ -29,7 +29,7 @@ $ make coverage
 
 ### Multi-Version Testing with Tox
 
-The SDK supports Python 3.10, 3.11, 3.12, 3.13, 3.14, and 3.15 (beta). Use tox to test across all versions:
+The SDK supports Python 3.11, 3.12, 3.13, 3.14, and 3.15 (beta). Use tox to test across all versions:
 
 ```bash
 # Run tests across all Python versions
@@ -39,12 +39,11 @@ $ make tox
 $ uv run tox -p auto
 
 # Run tests on specific Python version
-$ make tox-py310    # Python 3.10
 $ make tox-py311    # Python 3.11
 $ make tox-py312    # Python 3.12
 $ make tox-py313    # Python 3.13
 $ make tox-py314    # Python 3.14
-$ uv run tox -e py315   # Python 3.15 (beta, no make target)
+$ make tox-py315    # Python 3.15 (beta)
 
 # Run coverage report
 $ uv run tox -e coverage
@@ -114,7 +113,7 @@ The project uses the following development tools:
 - **mypy**: Static type checker
 - **bandit**: Security vulnerability scanner
 - **pre-commit**: Git hook framework for running checks before each commit
-- **tox**: Multi-version Python testing (3.10–3.15)
+- **tox**: Multi-version Python testing (3.11–3.15)
 - **tox-uv**: Tox integration with uv for fast environments
 
 All tools are configured in `pyproject.toml` and can be run through `uv` or the provided Makefile targets.
@@ -126,7 +125,7 @@ The project uses comprehensive Ruff configuration with 30+ rule sets:
 - flake8-bugbear (B), isort (I), pylint (PL)
 - Security checks (S), annotations (ANN), async (ASYNC)
 - Line length: 88 characters (Black-compatible)
-- Target: Python 3.10+ compatibility
+- Target: Python 3.11+ compatibility
 - Per-file ignores configured for different modules
 
 ### Coverage Requirements
@@ -138,8 +137,7 @@ The SDK enforces strict test coverage:
 
 ## Python Version Support
 
-The SDK officially supports Python >=3.10 and is tested on:
-- Python 3.10
+The SDK officially supports Python >=3.11 and is tested on:
 - Python 3.11
 - Python 3.12
 - Python 3.13

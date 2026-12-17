@@ -24,7 +24,7 @@ This project adheres to a code of conduct that promotes a welcoming and inclusiv
 
 ### Prerequisites
 
-- Python 3.8 or higher (we test on 3.10, 3.11, 3.12, 3.13)
+- Python 3.11 or higher (we test on 3.11, 3.12, 3.13, 3.14, 3.15)
 - [uv](https://github.com/astral-sh/uv) package manager
 - Git
 
@@ -146,13 +146,14 @@ make ci
 
 ```bash
 # Test specific Python version
-uv run --python 3.10 pytest tests
 uv run --python 3.11 pytest tests
 uv run --python 3.12 pytest tests
 uv run --python 3.13 pytest tests
+uv run --python 3.14 pytest tests
+uv run --python 3.15 pytest tests
 
 # Test all supported versions
-for version in 3.10 3.11 3.12 3.13; do
+for version in 3.11 3.12 3.13 3.14 3.15; do
     echo "Testing Python $version"
     uv run --python $version pytest tests
 done

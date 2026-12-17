@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-17
+
+### Added
+- `make tox-py315` target for running the test suite under Python 3.15 (beta) (#134)
+
+### Changed
+- Minimum supported Python is now 3.11 (`requires-python = ">=3.11"`); Python 3.10 reached end-of-life on 2026-10-31 (#134) — **breaking** for any environment still running Python 3.10
+- Supported and tested Python range is now 3.11 through 3.15, with 3.15 still tested as a beta (non-blocking) CI entry (#134)
+- Collapsed the `HTTPMethod` compatibility shim to the standard-library import; `ipsdk.http.HTTPMethod` remains importable with no change for consumers (#134)
+
+### Dependencies
+- Refreshed `uv.lock` to clear open Dependabot security alerts (#133)
+  - Runtime (via `httpx`): `anyio` 4.12.1 to 4.16.0, `certifi` 2026.2.25 to 2026.11.20, `idna` 3.11 to 3.22
+  - Dev tooling: `pytest` 9.0.2 to 9.2.0, `pygments` 2.19.2 to 2.21.0, `uv` 0.10.6 to 0.13.16, `virtualenv` 20.39.0 to 21.18.1, `filelock` to 4.6.1
+  - Updated `NOTICE` to match the refreshed lock (#133)
+- Dropped the Python 3.10 resolution fork from `uv.lock`, removing `backports-asyncio-runner`, `exceptiongroup`, `importlib-metadata`, `zipp` and the 3.10-only `filelock` pin (#134)
+- Note: `uv.lock` only governs ipsdk's development and CI environments; consumers are governed by the wheel's declared dependency range (`httpx>=0.28.1`)
+
+### Documentation
+- Rebranded `README.md` to refer to Itential Platform and Itential Gateway (#132)
+- Updated `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, and `docs/development.md` for the Python 3.11+ support range (#134)
+
 ## [0.9.0] - 2026-08-21
 
 ### Added

@@ -4,7 +4,7 @@
 
 HTTP client SDK for Itential Platform and Automation Gateway 4.x. Provides factory-based sync/async clients with lazy authentication, configurable TTL-based re-auth, comprehensive logging with PII redaction, and a custom exception hierarchy. The only runtime dependency is httpx.
 
-**Current**: v0.8.0 | Python 3.11–3.15 | GPL-3.0-or-later
+**Current**: v0.10.0 | Python 3.11–3.15 | GPL-3.0-or-later
 
 ## Architecture
 
